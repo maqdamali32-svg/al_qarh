@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>القاره لجميع اعمال النجارة والديكور</title>
+<style>
+body { font-family: Arial; margin:0; padding:0; background:#fdfaf5; transition: background 0.3s, color 0.3s; }
+header { background: #8B4513; color: white; text-align: center; padding: 20px 0; position: relative; }
+.logout-btn { position: absolute; top: 20px; right: 20px; background: #FF4D4D; border:none; padding:10px 15px; color:white; cursor:pointer; border-radius:5px; font-weight:bold; }
+.theme-toggle { position: absolute; top: 20px; right: 120px; background: #555; border:none; padding:10px 15px; color:white; cursor:pointer; border-radius:5px; font-weight:bold; }
+.gallery { display: flex; flex-wrap: wrap; justify-content: center; margin: 20px; gap: 20px; }
+.card { background: white; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 250px; text-align: center; overflow: hidden; transition: background 0.3s, color 0.3s; }
+.card img { width: 100%; height: auto; cursor: pointer; transition: transform 0.3s ease; }
+.card img:hover { transform: scale(1.2); }
+.card button { 
+    background: linear-gradient(45deg,#25D366,#128C7E); 
+    color: white; border: none; padding: 10px; width: 100%; cursor: pointer; font-size: 16px; border-radius:5px; transition: background 0.3s; 
+}
+.card button:hover { background: linear-gradient(45deg,#128C7E,#25D366); }
+/* المودال */
+.modal { display: none; position: fixed; z-index: 1000; padding-top: 60px; left:0; top:0; width:100%; height:100%; overflow:auto; background-color: rgba(0,0,0,0.8); }
+.modal-content { margin:auto; display:block; max-width:90%; max-height:80%; border-radius:10px; }
+.modal-close { position:absolute; top:30px; right:35px; color:white; font-size:40px; font-weight:bold; cursor:pointer; }
+footer { text-align: center; padding: 20px; background: #8B4513; color:white; margin-top:20px; }
+a { color: #FFD700; text-decoration: none; }
+/* الوضع الليلي */
+body.dark-mode { background:#1a1a1a; color:white; }
+body.dark-mode .card { background:#333; color:white; }
+body.dark-mode footer { background:#333; color:white; }
+body.dark-mode header { background:#222; color:white; }
+@media screen and (max-width: 600px) {
+    .gallery { flex-direction: column; align-items: center; }
+    .card { width: 90%; }
+}
+</style>
+</head>
+<body>
+<header>
+    <h1>القاره لجميع اعمال النجارة والديكور</h1>
+    <button class="theme-toggle" type="button" onclick="toggleTheme()">الوضع الليلي</button>
+    <button class="logout-btn" type="button" onclick="logout()">خروج</button>
+</header>
+
+<div class="gallery" id="gallery"></div>
+
+<!-- المودال -->
+<div id="imgModal" class="modal">
+    <span class="modal-close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImg">
+</div>
+
+<footer>
+    جميع الحقوق محفوظة &copy; 2025 | 
+    مطوّر ومصمم الموقع: مقدام القارة
+    <br>
+    للتواصل: <a href="https://wa.me/967776268551" target="_blank">776268551 (واتساب)</a>
+    <br>
+    للشكاوى: <a href="mailto:maqdamali32@gmail.com">maqdamali32@gmail.com</a>
+</footer>
+
+<script>
+// توليد أسماء الصور من 1.jpg إلى 39.jpg
+let images = [];
+for(let i=1;i<=39;i++){ images.push(i+".jpg"); }
+
+function renderGallery() {
+    const gallery = document.getElementById("gallery");
+    gallery.innerHTML = "";
+    images.forEach((img)=>{
+        const card = document.createElement("div");
+        card.className="card";
+        card.innerHTML=`
+            <img src="images/${img}" alt="منتج" onclick="openModal('images/${img}')">
+            <button onclick="openWhatsApp('${img}')">اطلب عبر واتساب</button>
+        `;
+        gallery.appendChild(card);
+    });
+}
+
+function openModal(src){
+    document.getElementById("imgModal").style.display="block";
+    document.getElementById("modalImg").src=src;
+}
+function closeModal(){document.getElementById("imgModal").style.display="none";}
+function toggleTheme(){document.body.classList.toggle("dark-mode");}
+function logout(){
+    if(confirm("هل تريد الخروج نهائياً من الموقع؟")){
+        window.location.href="about:blank";
+    }
+}
+function openWhatsApp(image){
+    const text=encodeURIComponent("أريد هذا المنتج: "+image);
+    window.open("https://wa.me/967776268551?text="+text,"_blank");
+}
+
+renderGallery();
+</script>
+</body>
+</html>
